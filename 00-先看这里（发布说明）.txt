@@ -1,0 +1,70 @@
+SIM Shield —— TikTok 免拔卡模块 v1.1 —— 发布包
+========================================================================
+
+【要发哪个文件】
+
+  01-必装文件（装这个）\
+     └── simshield.apk      ← LSPosed 模块（12.5 KB）。只有一个文件，装它就行。
+
+  没有第二个文件：这个模块没有 KernelSU 侧的东西，也不需要刷 zip。
+
+【怎么发】
+
+  02-帖子（直接复制）\【发帖正文】...
+  从「──── 帖子正文开始 ────」之后整段全选复制，纯文本贴到酷安，
+  再把 simshield.apk 作为附件传上去。
+
+【目录说明】
+
+  00-先看这里（发布说明）.txt      本文件
+  01-必装文件（装这个）\          要发给用户的
+  02-帖子（直接复制）\            帖子正文
+  03-技术文档\                    不用发，留给反馈问题的人看
+      ├── README.md                  完整使用说明（安装/模式/验证/排错/构建）
+      ├── 原理与Hook点.md             检测点分析、hook 清单、上游对比
+      └── 上机前风险评估.md           自己留档的风险清单
+  04-源码\                        随帖一起发（建议发，方便别人审）
+      ├── src\com\lonix\simshield\Hook.java
+      ├── stubs\                     Xposed API 桩（仅编译用，不进 dex）
+      ├── assets\xposed_init         模块入口声明
+      ├── AndroidManifest.xml
+      ├── build2.ps1                 一键构建脚本
+      └── .gitignore                 忽略签名密钥
+  05-测试与验证\                  上机前后做的检查
+      ├── verify.sh                  adb 一键自检（安装/启用/作用域/注入）
+      └── 真机检查记录.md             这次实测的记录
+  06-历史版本\                    （目前只有 v1.1）
+  07-签名密钥（不要外发）\         key.jks（口令 plf110）—— 绝对不能公开
+
+【版本要点】
+
+  v1.1
+    · 代码内硬白名单：只认 com.zhiliaoapp.musically / com.ss.android.ugc.trill /
+      com.zhiliaoapp.musically.go。就算作用域勾错，也不会碰别的 App。
+    · AndroidManifest 里声明 xposedscope，LSPosed 启用时默认只勾这三个包。
+    · 新增 off 模式：/data/adb/simshield/mode 写 off 立即停用，不用卸载。
+    · mode 文件内容做了白名单校验，写脏了自动按默认 kr 处理。
+  v1.0
+    · 首版：TelephonyManager 12 个方法 + SubscriptionManager 6 个方法。
+
+【已知限制】
+
+  · 只在 一加 Ace 5 竞速版 PLF110（Android 17 / SDK 37，KernelSU，LSPosed 2.2.1 API 102）
+    上验证过；其它机型理论上通用（hook 的是系统 API），但没实测。
+  · 装完要重启一次（或至少让 LSPosed 重新加载），模块才会注入 TikTok 进程。
+  · 只对 TikTok 生效；抖音（com.ss.android.ugc.aweme）故意不在白名单里。
+  · 需要 VPN 已开全局/TUN，否则 TikTok 本身连不上，模块帮不了。
+
+【紧急回滚】
+
+  最小回滚（不卸载、不重启）：
+    su -c 'mkdir -p /data/adb/simshield && echo off > /data/adb/simshield/mode'
+    然后强制停止 TikTok 再打开。
+
+  彻底回滚：
+    LSPosed 管理器里停用模块 → 卸载 simshield.apk。
+
+  改模式：
+    echo kr   > /data/adb/simshield/mode   # 伪装韩国 SK Telecom（默认）
+    echo hide > /data/adb/simshield/mode   # 隐藏 SIM（等同拔卡）
+    echo off  > /data/adb/simshield/mode   # 停用

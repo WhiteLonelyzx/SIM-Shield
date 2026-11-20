@@ -1,0 +1,7 @@
+# 签名密钥绝不入库
+key.jks
+*.jks
+*.keystore
+# 构建产物
+build/
+*.apk

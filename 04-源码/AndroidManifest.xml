@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.lonix.simshield"
+    android:versionCode="2"
+    android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <application android:label="SIM 屏蔽" android:hasCode="true" android:allowBackup="false">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="只对 TikTok 生效：让它看不到中国 SIM / 运营商国家。默认伪造韩国 SK Telecom，可切 hide（无卡）/ off（停用）。作用域已预设为 TikTok，不会影响其它应用。" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:value="com.zhiliaoapp.musically;com.ss.android.ugc.trill;com.zhiliaoapp.musically.go" />
+    </application>
+</manifest>
