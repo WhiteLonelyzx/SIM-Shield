@@ -1,3 +1,12 @@
+## 下载
+
+两个下载源，任选其一：
+
+- **GitHub**：https://github.com/WhiteLonelyzx/SIM-Shield/releases
+- **备用（自建）**：https://lonixbox.xyz/mods/root/sim-shield/
+
+> 两处内容一致；GitHub 打不开时走备用。
+
 # SIM Shield —— TikTok 免拔卡（LSPosed 模块）
 
 让 TikTok 读不到「中国 SIM / 中国运营商国家」，插着卡、用手机流量也能正常刷。
